@@ -1,8 +1,5 @@
-# ============================================================
-# STSCI 3740 - Final Project
-# 03_split_preprocess.R
+# We used ChatGPT to generate the code for our proprocessing.
 # Train/Validation/Test Split and Data Preprocessing
-# ============================================================
 
 # 1. LOAD PACKAGES
 # Run once in Console if needed:

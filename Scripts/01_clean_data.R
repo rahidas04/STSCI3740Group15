@@ -1,17 +1,8 @@
-# ============================================================
-# STSCI 3740 - Final Project
-# 01_load_clean.R
-# Predicting 30-Day Hospital Readmission
-# ============================================================
-
-# 1. LOAD PACKAGES
-# Run this once in the Console if needed:
-# install.packages("tidyverse")
+# Data Cleaning
+# We used ChatGPT to generate the code for our data cleaning. 
+install.packages("tidyverse")
 
 library(tidyverse)
-
-# 2. LOAD DATA
-# Make sure diabetic_data.csv is inside the data folder.
 
 df <- read_csv(
   "data/diabetic_data.csv",
@@ -25,7 +16,6 @@ glimpse(df)
 head(df)
 summary(df)
 
-# 3. CHECK READMISSION DISTRIBUTION
 # <30 = Readmitted within 30 days
 # >30 = Readmitted after 30 days
 # NO  = Not readmitted
@@ -33,20 +23,19 @@ summary(df)
 table(df$readmitted)
 prop.table(table(df$readmitted)) * 100
 
-# 4. CHECK MISSING VALUES
 # Calculate the percentage of missing values in each column.
 
 missing_pct <- colMeans(is.na(df)) * 100
 print(sort(missing_pct, decreasing = TRUE))
 
-# 5. REMOVE DUPLICATE ENCOUNTERS
+# Remove Duplicates
 # Each encounter_id represents one hospital encounter.
 # Keep repeated patients because they may have multiple visits.
 
 df <- df %>%
   distinct(encounter_id, .keep_all = TRUE)
 
-# 6. REMOVE DEATH AND HOSPICE DISCHARGES
+# Remove death and hospice discharges. 
 # These patients cannot be evaluated for ordinary
 # hospital readmission in the same way.
 # Codes: 11, 13, 14, 19, 20, 21
@@ -54,7 +43,7 @@ df <- df %>%
 df <- df %>%
   filter(!discharge_disposition_id %in% c(11, 13, 14, 19, 20, 21))
 
-# 7. REMOVE RECORDS WITHOUT A VALID TARGET OR PATIENT ID
+# Remove records without a valid target or patient ID
 
 df <- df %>%
   filter(
@@ -63,13 +52,13 @@ df <- df %>%
     !is.na(patient_nbr)
   )
 
-# 8. DROP WEIGHT
+# Drop weight
 # Weight is missing for approximately 97% of patients.
 
 df <- df %>%
   select(-weight)
 
-# 9. HANDLE MISSING CATEGORICAL VALUES
+# Handle missing categorical variables
 # Replace missing categories with "Unknown".
 # This lets us retain observations instead of deleting them.
 
@@ -94,7 +83,7 @@ df <- df %>%
     )
   )
 
-# 10. CREATE BINARY TARGET VARIABLE
+# Create binary target variable
 # Yes = Readmitted within 30 days
 # No  = Readmitted after 30 days or not readmitted
 
@@ -111,7 +100,7 @@ df <- df %>%
 table(df$readmitted_30)
 prop.table(table(df$readmitted_30)) * 100
 
-# 11. CONVERT NUMERICAL VARIABLES
+# Convert numerical variables
 # These represent counts or quantities.
 
 numeric_cols <- c(
@@ -128,7 +117,7 @@ numeric_cols <- c(
 df <- df %>%
   mutate(across(all_of(numeric_cols), as.numeric))
 
-# 12. CONVERT CATEGORICAL VARIABLES TO FACTORS
+# Convert categorical variables to factors
 # Keep encounter_id and patient_nbr as identifiers.
 # Do not use these IDs as predictors in the models.
 
@@ -143,7 +132,7 @@ df <- df %>%
     as.factor
   ))
 
-# 13. CHECK CLEANED DATA
+# Check cleaned data
 
 cat("\n===== CLEANED DATA SUMMARY =====\n")
 
@@ -164,7 +153,7 @@ print(sort(missing_clean, decreasing = TRUE))
 # Check final variable types
 glimpse(df)
 
-# 14. SAVE CLEANED DATA
+# Save cleaned data
 # RDS preserves factor types for future modeling.
 # The file will be used in 02_eda.R and later scripts.
 
