@@ -3,7 +3,6 @@ library(rpart.plot)
 library(yardstick)
 set.seed(3740)
 
-# Keep the existing patient-level splits and preprocessing.
 data_dir <- 'data/processed'
 out <- 'outputs/decision_tree'
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
@@ -107,7 +106,7 @@ pr <- pr_curve(data.frame(truth = valid$readmitted_30, prob = valid_prob), truth
 plot(pr$recall, pr$precision, type = 'l', lwd = 2, xlab = 'Recall', ylab = 'Precision', main = 'Validation precision-recall curve'); abline(h = mean(valid$readmitted_30 == 'Yes'), lty = 2)
 dev.off()
 
-# Final evaluation: only enable after the team freezes all model choices.
+# Final evaluation
 RUN_FINAL_TEST <- FALSE
 if (RUN_FINAL_TEST) {
   test <- readRDS(file.path(data_dir, 'test_processed.rds'))
