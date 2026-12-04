@@ -1,6 +1,6 @@
 # Data Cleaning
 # We used ChatGPT to generate the code for our data cleaning. 
-install.packages("tidyverse")
+#install.packages("tidyverse")
 
 library(tidyverse)
 
