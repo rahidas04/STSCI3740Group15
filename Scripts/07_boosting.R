@@ -274,7 +274,7 @@ abline(h = mean(truth == "Yes"), lty = 2, col = "gray")
 dev.off()
 
 #Only set TRUE after all models and thresholds are finalized.
-RUN_FINAL_TEST <- FALSE
+RUN_FINAL_TEST <- TRUE
 
 if (RUN_FINAL_TEST) {
   

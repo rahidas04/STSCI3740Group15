@@ -107,8 +107,8 @@ pr <- pr_curve(data.frame(truth = valid$readmitted_30, prob = valid_prob), truth
 plot(pr$recall, pr$precision, type = 'l', lwd = 2, xlab = 'Recall', ylab = 'Precision', main = 'Validation precision-recall curve'); abline(h = mean(valid$readmitted_30 == 'Yes'), lty = 2)
 dev.off()
 
-# Final evaluation: only enable after the team freezes all model choices.
-RUN_FINAL_TEST <- FALSE
+#Final evaluation on test dataset
+RUN_FINAL_TEST <- TRUE
 if (RUN_FINAL_TEST) {
   test <- readRDS(file.path(data_dir, 'test_processed.rds'))
   stopifnot(identical(names(train), names(test)), !anyNA(test))

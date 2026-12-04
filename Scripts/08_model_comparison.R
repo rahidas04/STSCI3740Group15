@@ -4,11 +4,11 @@
 library(tidyverse)
 library(gt)
 
-# Load the validation results from each model.
-logistic <- read.csv("outputs/logistic_regression/validation_metrics.csv")
-tree <- read.csv("outputs/decision_tree/validation_metrics.csv")
-forest <- read.csv("outputs/random_forest/validation_metrics.csv")
-boosting <- read.csv("outputs/boosting/validation_metrics.csv")
+# Load the test results from each model.
+logistic <- read.csv("outputs/logistic_regression/test_metrics.csv")
+tree <- read.csv("outputs/decision_tree/test_metrics.csv")
+forest <- read.csv("outputs/random_forest/test_metrics.csv")
+boosting <- read.csv("outputs/boosting/test_metrics.csv")
 
 #Select each model's validation F1-optimized results.
 logistic <- logistic %>% filter(rule == "Validation F1 optimized")

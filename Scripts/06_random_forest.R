@@ -1,3 +1,4 @@
+
 library(randomForest)
 library(yardstick)
 set.seed(3740)
@@ -35,9 +36,9 @@ metrics <- function(truth, prob, threshold) {
 # Fit forests over a grid of mtry and nodesize
 # Select hyperparameters by validation ROC-AUC only; no test access.
 p <- ncol(train) - 1
-grid <- expand.grid(mtry = c(6, round(sqrt(p)), 25, 50),
-                    nodesize = c(5, 25, 100))
-TUNE_NTREE <- 300
+grid <- expand.grid(mtry = unique(c(6, round(sqrt(p)))),
+                    nodesize = c(25, 100))
+TUNE_NTREE <- 50
 results <- vector('list', nrow(grid))
 for (i in seq_len(nrow(grid))) {
   cat('Fitting', i, 'of', nrow(grid), ': mtry =', grid$mtry[i],
@@ -64,7 +65,7 @@ cat('\nBest setting: mtry =', best$mtry, ', nodesize =', best$nodesize, '\n')
 set.seed(3740)
 rf_fit <- randomForest(readmitted_30 ~ ., data = train,
                        mtry = best$mtry, nodesize = best$nodesize,
-                       ntree = 500, importance = TRUE)
+                       ntree = 100, importance = TRUE)
 print(rf_fit)
 saveRDS(rf_fit, file.path(out, 'random_forest_model.rds'))
 
@@ -117,7 +118,7 @@ abline(h = mean(valid$readmitted_30 == 'Yes'), lty = 2)
 dev.off()
 
 # Final evaluation: only enable after the team freezes all model choices.
-RUN_FINAL_TEST <- FALSE
+RUN_FINAL_TEST <- TRUE
 if (RUN_FINAL_TEST) {
   test <- readRDS(file.path(data_dir, 'test_processed.rds'))
   names(test) <- make.names(names(test))

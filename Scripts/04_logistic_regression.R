@@ -194,7 +194,7 @@ dev.off()
 # 5. FINAL TEST EVALUATION
 # ============================================================
 # Only enable after the team freezes all model choices.
-RUN_FINAL_TEST <- FALSE
+RUN_FINAL_TEST <- TRUE
 if (RUN_FINAL_TEST) {
   test <- readRDS(file.path(data_dir, 'test_processed.rds'))
   stopifnot(identical(names(train), names(test)), !anyNA(test))
