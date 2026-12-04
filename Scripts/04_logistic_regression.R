@@ -144,7 +144,7 @@ write.csv(validation, file.path(out, 'logistic_vs_penalized_metrics.csv'), row.n
 print(validation)
 # validation_metrics.csv holds only the selected (penalized) model, in the
 # same two-row format as the other models, for 08_model_comparison.R.
-write.csv(validation[3:4, ], file.path(out, 'validation_metrics.csv'), row.names = FALSE)
+write.csv(test_metrics[3:4, ], file.path(out, 'test_metrics.csv'), row.names = FALSE)
 cat('Validation majority-class accuracy:', mean(valid$readmitted_30 == 'No'), '\n')
 
 # ============================================================
