@@ -2,6 +2,7 @@
 
 
 library(tidyverse)
+library(gt)
 
 # Load the validation results from each model.
 logistic <- read.csv("outputs/logistic_regression/validation_metrics.csv")
@@ -29,20 +30,60 @@ comparison <- results %>%
   select(model, accuracy, precision, recall, f1, roc_auc, pr_auc)
 print(comparison)
 
-#Compare the ROC-AUC scores of all four models.
-p <- ggplot(comparison, aes(x = model, y = roc_auc)) +
-  geom_col(fill = "steelblue") +
-  labs(
-    title = "Model Comparison",
-    x = "Model",
-    y = "Validation ROC-AUC"
-  ) +
-  theme_minimal()
-print(p)
+#Create a professional model comparison table
+#Format the model comparison results
+nice_table <- comparison %>%
+  gt() %>%
+  tab_header(
+    title = "Comparison of Machine Learning Models",
+    subtitle = "Predicting 30-Day Hospital Readmission"
+  ) %>%
+  cols_label(
+    model = "Model",
+    accuracy = "Accuracy",
+    precision = "Precision",
+    recall = "Recall",
+    f1 = "F1",
+    roc_auc = "ROC-AUC",
+    pr_auc = "PR-AUC"
+  ) %>%
+  fmt_number(
+    columns = c(accuracy, precision, recall, f1, roc_auc, pr_auc),
+    decimals = 3
+  ) %>%
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_body(
+      columns = accuracy,
+      rows = accuracy == max(accuracy)
+    )
+  ) %>%
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_body(
+      columns = precision,
+      rows = precision == max(precision)
+    )
+  ) %>%
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_body(
+      columns = recall,
+      rows = recall == max(recall)
+    )
+  ) %>%
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_body(
+      columns = c(f1, roc_auc, pr_auc),
+      rows = model == "Boosting"
+    )
+  ) %>%
+  tab_options(
+    table.font.size = 12,
+    heading.align = "left"
+  )
 
-
-#Save the table and graph for the final report.
+nice_table
 dir.create("outputs/model_comparison", recursive = TRUE, showWarnings = FALSE)
-
-write.csv(comparison, "outputs/model_comparison/results.csv", row.names = FALSE)
-ggsave("outputs/model_comparison/comparison.png", p, width = 7, height = 5)
+gtsave(nice_table, "outputs/model_comparison/model_table.png")
