@@ -144,7 +144,7 @@ write.csv(validation, file.path(out, 'logistic_vs_penalized_metrics.csv'), row.n
 print(validation)
 # validation_metrics.csv holds only the selected (penalized) model, in the
 # same two-row format as the other models, for 08_model_comparison.R.
-write.csv(test_metrics[3:4, ], file.path(out, 'test_metrics.csv'), row.names = FALSE)
+write.csv(validation[3:4, ], file.path(out, 'validation_metrics.csv'), row.names = FALSE)
 cat('Validation majority-class accuracy:', mean(valid$readmitted_30 == 'No'), '\n')
 
 # ============================================================
@@ -208,7 +208,11 @@ if (RUN_FINAL_TEST) {
                         metrics(test$readmitted_30, pen_test, pen_thr))
   test_metrics$model <- rep(c('Logistic regression', paste(pen_name, 'logistic')), each = 2)
   test_metrics$rule <- rep(c('Default 0.5', 'Validation F1 optimized'), 2)
-  write.csv(test_metrics, file.path(out, 'test_metrics.csv'), row.names = FALSE)
+  # Full plain-vs-penalized test table for the report.
+  write.csv(test_metrics, file.path(out, 'test_logistic_vs_penalized_metrics.csv'), row.names = FALSE)
+  # test_metrics.csv holds only the selected (penalized) model, like the
+  # other models, so 08_model_comparison.R shows one logistic row.
+  write.csv(test_metrics[3:4, ], file.path(out, 'test_metrics.csv'), row.names = FALSE)
   write.csv(data.frame(truth = test$readmitted_30, prob_glm = glm_test, prob_penalized = pen_test),
             file.path(out, 'test_predictions.csv'), row.names = FALSE)
   print(test_metrics)
